@@ -37,7 +37,11 @@ export default function HeroSection() {
 
         {/* banner: whole area is one image */}
         <div className="min-w-0 flex-1 pt-6 lg:pl-11 lg:pt-10">
-          <div className="relative h-[200px] w-full overflow-hidden bg-black sm:h-[280px] lg:h-[344px]">
+          <Link
+            href="/productdetails"
+            aria-label="View product details"
+            className="relative block h-[200px] w-full overflow-hidden bg-black sm:h-[280px] lg:h-[344px]"
+          >
             <Image
               src="/images/hero-banner.png"
               alt="Hero banner"
@@ -46,7 +50,7 @@ export default function HeroSection() {
               sizes="(min-width: 1024px) 850px, 100vw"
               className="object-cover"
             />
-          </div>
+          </Link>
         </div>
       </div>
     </section>
