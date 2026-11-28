@@ -17,15 +17,15 @@ const categories = [
 export default function HeroSection() {
   return (
     <section className="mx-auto w-full max-w-[1170px] px-4">
-      <div className="flex w-full flex-col lg:flex-row">
+      <div className="flex w-full flex-col-reverse lg:flex-row">
         {/* category sidebar */}
-        <aside className="hidden w-[250px] shrink-0 border-r border-black/20 pr-4 pt-10 lg:block">
-          <ul className="flex flex-col gap-4">
+        <aside className="w-full shrink-0 border-t border-black/20 pb-2 pt-5 lg:w-[250px] lg:border-r lg:border-t-0 lg:pb-0 lg:pr-4 lg:pt-10">
+          <ul className="grid grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-3 lg:flex lg:flex-col lg:gap-4">
             {categories.map((cat) => (
               <li key={cat.label}>
                 <Link
                   href={`/products?category=${encodeURIComponent(cat.label)}`}
-                  className="flex items-center justify-between text-base text-black"
+                  className="flex items-center justify-between gap-2 text-sm text-black sm:text-base"
                 >
                   {cat.label}
                   {cat.hasSub && <ChevronRight size={18} />}
@@ -48,7 +48,7 @@ export default function HeroSection() {
               fill
               priority
               sizes="(min-width: 1024px) 850px, 100vw"
-              className="object-cover"
+              className="object-contain lg:object-cover"
             />
           </Link>
         </div>
